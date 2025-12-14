@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Asphalt & Asphalt Binders</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Sidebar Animations */
+        .sidebar-link { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; }
+        .sidebar-link::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px; background: #fbbf24; transform: scaleY(0); transition: transform 0.3s; }
+        .sidebar-link:hover::before { transform: scaleY(1); }
+        .sidebar-link.active { background: linear-gradient(90deg, rgba(251, 191, 36, 0.1) 0%, transparent 100%); color: #fbbf24; border-right: none; }
+        .sidebar-link.active::before { transform: scaleY(1); }
+
+        /* Card Effects */
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .hover-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+
+        /* Animation Keyframes */
+        .fade-in { animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Patterns */
+        .pattern-asphalt { background-color: #1a1a1a; background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm20 20h20v20H20V20zM0 20h20v20H0V20z' fill='%23262626' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E"); }
+        .pattern-agg { background-color: #d6d3d1; background-image: radial-gradient(#a8a29e 2px, transparent 2px), radial-gradient(#78716c 2px, transparent 2px); background-size: 20px 20px; background-position: 0 0, 10px 10px; }
+        
+        /* Custom Inputs */
+        .input-tech { font-family: 'JetBrains Mono', monospace; transition: all 0.2s; }
+        .input-tech:focus { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 h-screen flex overflow-hidden selection:bg-yellow-200 selection:text-slate-900">
+
+    <!-- Sidebar (Asphalt Theme) -->
+    <aside class="w-72 bg-slate-900 flex-shrink-0 hidden md:flex flex-col z-20 shadow-xl relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-yellow-500 via-orange-500 to-yellow-500"></div>
+        
+        <div class="p-8 pb-4">
+            <div class="flex items-center gap-3 mb-1">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center shadow-lg shadow-orange-500/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m-4 0h4" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-xl text-white tracking-tight">Module 7</h1>
+                    <p class="text-xs text-slate-400 font-medium tracking-wider uppercase">Construction Matls.</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+            <button onclick="showSection('overview')" id="nav-overview" class="sidebar-link active w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-3">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                Overview & Basics
+            </button>
+            <button onclick="showSection('types')" id="nav-types" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-3">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                Types of Asphalt
+            </button>
+            <button onclick="showSection('grading')" id="nav-grading" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-3">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Grading Systems
+            </button>
+            <button onclick="showSection('properties')" id="nav-properties" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-3">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Properties & Testing
+            </button>
+            <button onclick="showSection('mixdesign')" id="nav-mixdesign" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-3">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                Mix Design
+            </button>
+            
+            <div class="pt-6 pb-2 px-4">
+                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Tools</div>
+            </div>
+
+            <button onclick="showSection('calculator')" id="nav-calculator" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-3 group">
+                <div class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center group-hover:bg-blue-600 transition-colors">
+                    <span class="text-lg">🧮</span>
+                </div>
+                Lab Calculator
+            </button>
+            <button onclick="showSection('quiz')" id="nav-quiz" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-3 group">
+                <div class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center group-hover:bg-green-600 transition-colors">
+                    <span class="text-lg">📝</span>
+                </div>
+                Knowledge Check
+            </button>
+        </nav>
+        
+        <div class="p-4 bg-slate-950 border-t border-slate-800">
+             <div class="flex items-center gap-3">
+                 <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-400">
+                     CE
+                 </div>
+                 <div class="flex-1">
+                     <p class="text-xs font-medium text-slate-300">CE102 Materials</p>
+                     <p class="text-[10px] text-slate-500">WPU Module 7</p>
+                 </div>
+             </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <div class="md:hidden fixed top-0 left-0 right-0 bg-slate-900 text-white border-b border-slate-800 z-30 flex justify-between items-center p-4 shadow-lg">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m-4 0h4" /></svg>
+            </div>
+            <span class="font-bold">Asphalt</span>
+        </div>
+        <button onclick="document.querySelector('aside').classList.toggle('hidden'); document.querySelector('aside').classList.toggle('absolute'); document.querySelector('aside').classList.toggle('h-full');" class="text-slate-400 hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-6 md:p-12 mt-14 md:mt-0 relative bg-slate-100">
+        
+        <!-- Overview Section -->
+        <section id="overview" class="fade-in">
+            <div class="max-w-5xl mx-auto">
+                <header class="mb-10 relative">
+                    <div class="absolute -top-6 -left-6 w-20 h-20 bg-yellow-400 rounded-full opacity-20 blur-2xl"></div>
+                    <div class="relative">
+                        <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-blue-800 text-xs font-bold tracking-wide uppercase mb-3 border border-blue-200">Module Introduction</span>
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">Asphalt & Binders</h2>
+                        <p class="text-xl text-slate-600 max-w-2xl leading-relaxed">Master the fundamentals of the black cementitious material that paves the modern world.</p>
+                    </div>
+                </header>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-10">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover-card relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-slate-50 rounded-full -mr-16 -mt-16 z-0"></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-slate-900/20">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <h3 class="font-bold text-xl mb-3 text-slate-900">What is Asphalt?</h3>
+                            <p class="text-slate-600 leading-relaxed">
+                                A dark brown to black cementitious material. It predominately consists of bitumens found in nature or from petroleum processing. It acts as the critical binder for road construction aggregates.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover-card relative overflow-hidden">
+                         <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-50 rounded-full -mr-16 -mt-16 z-0"></div>
+                         <div class="relative z-10">
+                            <div class="w-12 h-12 bg-yellow-400 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-yellow-400/30">
+                                <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                            </div>
+                            <h3 class="font-bold text-xl mb-3 text-slate-900">The Mix Components</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-center p-2 bg-slate-50 rounded-lg border border-slate-100">
+                                    <div class="w-3 h-3 rounded-full bg-slate-900 mr-3 shadow-sm"></div>
+                                    <span class="font-medium text-slate-700">Asphalt Binder <span class="text-slate-400 text-sm font-normal ml-1">(Glue)</span></span>
+                                </li>
+                                <li class="flex items-center p-2 bg-slate-50 rounded-lg border border-slate-100">
+                                    <div class="w-3 h-3 rounded-full bg-stone-400 mr-3 shadow-sm"></div>
+                                    <span class="font-medium text-slate-700">Aggregates <span class="text-slate-400 text-sm font-normal ml-1">(95% of mix)</span></span>
+                                </li>
+                                <li class="flex items-center p-2 bg-slate-50 rounded-lg border border-slate-100">
+                                    <div class="w-3 h-3 rounded-full bg-green-500 mr-3 shadow-sm"></div>
+                                    <span class="font-medium text-slate-700">Additives <span class="text-slate-400 text-sm font-normal ml-1">(Polymers/Residue)</span></span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-700 p-8 rounded-2xl shadow-xl text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-white opacity-10 rounded-full blur-3xl"></div>
+                    <h3 class="font-bold text-2xl mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-3 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Key Learning Outcomes
+                    </h3>
+                    <div class="grid md:grid-cols-3 gap-6 text-blue-50">
+                        <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm border border-white/10">
+                            <span class="block text-xl font-bold mb-1 text-white">01</span>
+                            Differentiate Asphalt Types (Cement, Cutback, Emulsion)
+                        </div>
+                        <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm border border-white/10">
+                            <span class="block text-xl font-bold mb-1 text-white">02</span>
+                            Understand Grading Systems (Penetration, PG)
+                        </div>
+                        <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm border border-white/10">
+                            <span class="block text-xl font-bold mb-1 text-white">03</span>
+                            Master Volumetric Analysis (VTM, VMA, VFA)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Types of Asphalt Section -->
+        <section id="types" class="hidden fade-in">
+            <div class="max-w-5xl mx-auto">
+                <header class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Types of Asphalt</h2>
+                    <!-- Tab Controls -->
+                    <div class="flex p-1 bg-white rounded-xl shadow-sm border border-slate-200">
+                        <button onclick="toggleTypeTab('cement')" class="type-tab active px-5 py-2.5 rounded-lg text-sm font-bold bg-slate-900 text-white shadow-md transition-all">Asphalt Cement</button>
+                        <button onclick="toggleTypeTab('cutback')" class="type-tab px-5 py-2.5 rounded-lg text-sm font-medium text-slate-500 hover:text-slate-900 transition-all">Cutback</button>
+                        <button onclick="toggleTypeTab('emulsion')" class="type-tab px-5 py-2.5 rounded-lg text-sm font-medium text-slate-500 hover:text-slate-900 transition-all">Emulsion</button>
+                    </div>
+                </header>
+
+                <!-- Content Area -->
+                <div id="content-cement" class="type-content">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col md:flex-row">
+                        <div class="md:w-1/3 bg-slate-900 pattern-asphalt p-8 flex flex-col justify-center text-white relative">
+                            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900 opacity-90"></div>
+                            <div class="relative z-10">
+                                <h3 class="text-2xl font-bold mb-2">Asphalt Cement</h3>
+                                <p class="text-slate-400 text-sm uppercase tracking-widest font-bold mb-6">Hot Mix Asphalt Binder</p>
+                                <div class="text-6xl font-black text-slate-800 opacity-50 absolute -bottom-4 -right-4 select-none">AC</div>
+                            </div>
+                        </div>
+                        <div class="p-8 md:w-2/3">
+                            <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                                The primary binder for Hot Mix Asphalt (HMA). It is solid or semi-solid at room temperature and <span class="font-bold text-red-500">must be heated</span> to liquefy for mixing with aggregates.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-orange-50 border border-orange-100 p-4 rounded-xl">
+                                    <div class="flex items-center gap-2 mb-2 text-orange-600">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                        <span class="text-xs font-bold uppercase">Physical State</span>
+                                    </div>
+                                    <span class="font-semibold text-slate-800">Solid at Ambient Temp</span>
+                                </div>
+                                <div class="bg-red-50 border border-red-100 p-4 rounded-xl">
+                                    <div class="flex items-center gap-2 mb-2 text-red-600">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path></svg>
+                                        <span class="text-xs font-bold uppercase">Temp Requirement</span>
+                                    </div>
+                                    <span class="font-semibold text-slate-800">Heat to >135°C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="content-cutback" class="type-content hidden">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 mb-6">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900 mb-2">Cutback Asphalt</h3>
+                                <p class="text-slate-600 max-w-2xl">Asphalt cement dissolved in petroleum solvent. The solvent evaporates (cures), leaving the binder. <span class="text-red-500 font-bold text-sm bg-red-50 px-2 py-1 rounded ml-2">Declining Use (VOCs)</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- RC Card -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-red-500 hover-card">
+                            <div class="flex justify-between items-start mb-4">
+                                <h4 class="text-3xl font-black text-slate-900">RC</h4>
+                                <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">Rapid</span>
+                            </div>
+                            <div class="text-sm font-bold text-slate-400 uppercase mb-1">Solvent</div>
+                            <p class="text-slate-800 font-medium mb-4">Gasoline / Naphtha</p>
+                            <p class="text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">High volatility. Cures very quickly. Ideal for tack coats.</p>
+                        </div>
+                        <!-- MC Card -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-yellow-500 hover-card">
+                            <div class="flex justify-between items-start mb-4">
+                                <h4 class="text-3xl font-black text-slate-900">MC</h4>
+                                <span class="bg-yellow-100 text-yellow-700 text-xs font-bold px-2 py-1 rounded">Medium</span>
+                            </div>
+                            <div class="text-sm font-bold text-slate-400 uppercase mb-1">Solvent</div>
+                            <p class="text-slate-800 font-medium mb-4">Kerosene</p>
+                            <p class="text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">Moderate volatility. Used for prime coats and patching.</p>
+                        </div>
+                        <!-- SC Card -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-slate-500 hover-card">
+                            <div class="flex justify-between items-start mb-4">
+                                <h4 class="text-3xl font-black text-slate-900">SC</h4>
+                                <span class="bg-slate-100 text-slate-700 text-xs font-bold px-2 py-1 rounded">Slow</span>
+                            </div>
+                            <div class="text-sm font-bold text-slate-400 uppercase mb-1">Solvent</div>
+                            <p class="text-slate-800 font-medium mb-4">Diesel / Heavy Oil</p>
+                            <p class="text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">Low volatility. Known as "Road Oil" for dust control.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="content-emulsion" class="type-content hidden">
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl border border-blue-100 mb-8">
+                        <div class="flex flex-col md:flex-row gap-6 items-center">
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold text-slate-900 mb-3">Emulsified Asphalt</h3>
+                                <p class="text-slate-600 leading-relaxed">Asphalt cement dispersed in water with an emulsifying agent (soap). Safer, eco-friendly, and can be used with damp aggregates.</p>
+                            </div>
+                            <div class="flex gap-3">
+                                <div class="text-center px-4 py-3 bg-white rounded-lg shadow-sm">
+                                    <div class="text-xs font-bold text-slate-400 uppercase mb-1">Anionic</div>
+                                    <div class="text-lg font-bold text-red-500">(-) Charge</div>
+                                    <div class="text-xs text-slate-500">Limestone</div>
+                                </div>
+                                <div class="text-center px-4 py-3 bg-white rounded-lg shadow-sm">
+                                    <div class="text-xs font-bold text-slate-400 uppercase mb-1">Cationic</div>
+                                    <div class="text-lg font-bold text-blue-500">(+) Charge</div>
+                                    <div class="text-xs text-slate-500">Silica</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                         <!-- RS -->
+                        <div class="group bg-white p-4 rounded-xl border border-slate-200 hover:border-blue-400 transition-colors flex items-center gap-6">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-black text-2xl group-hover:scale-110 transition-transform">RS</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-slate-900">Rapid Setting</h4>
+                                <p class="text-slate-600">Breaks quickly upon contact. Used for <span class="font-semibold text-blue-600">Chip Seals</span>.</p>
+                            </div>
+                        </div>
+                        <!-- MS -->
+                        <div class="group bg-white p-4 rounded-xl border border-slate-200 hover:border-blue-400 transition-colors flex items-center gap-6">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-black text-2xl group-hover:scale-110 transition-transform">MS</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-slate-900">Medium Setting</h4>
+                                <p class="text-slate-600">Mixes with coarse aggregate. Used for <span class="font-semibold text-blue-600">Patching Mixes</span>.</p>
+                            </div>
+                        </div>
+                        <!-- SS -->
+                        <div class="group bg-white p-4 rounded-xl border border-slate-200 hover:border-blue-400 transition-colors flex items-center gap-6">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-black text-2xl group-hover:scale-110 transition-transform">SS</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-slate-900">Slow Setting</h4>
+                                <p class="text-slate-600">Very stable. Used for <span class="font-semibold text-blue-600">Slurry Seals & Fog Seals</span>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grading Section -->
+        <section id="grading" class="hidden fade-in">
+             <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-8">Binder Grading Systems</h2>
+                
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Penetration -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="bg-slate-100 p-2 rounded-lg">
+                                <svg class="w-6 h-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                            </div>
+                            <span class="text-xs font-bold bg-slate-100 text-slate-500 px-2 py-1 rounded">Oldest Method</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Penetration Grading</h3>
+                        <p class="text-slate-600 mb-6 text-sm">Needle penetration depth at 25°C. Lower numbers = Harder asphalt.</p>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-100">
+                                <span class="font-mono font-bold text-slate-800">40-50</span>
+                                <span class="text-xs font-bold text-red-500 uppercase">Hardest / Hot Climate</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-100">
+                                <span class="font-mono font-bold text-slate-800">60-70 / 85-100</span>
+                                <span class="text-xs font-bold text-blue-500 uppercase">Common Use</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-100">
+                                <span class="font-mono font-bold text-slate-800">120-150</span>
+                                <span class="text-xs font-bold text-cyan-500 uppercase">Softest / Cold Climate</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Viscosity -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="bg-blue-50 p-2 rounded-lg">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                            </div>
+                            <span class="text-xs font-bold bg-blue-100 text-blue-600 px-2 py-1 rounded">Rational Method</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Viscosity Grading</h3>
+                        <p class="text-slate-600 mb-6 text-sm">Based on viscosity at 60°C (pavement max temp). AC-2.5 to AC-40.</p>
+                        
+                        <div class="relative pt-4">
+                            <div class="h-2 bg-gradient-to-r from-blue-200 to-blue-900 rounded-full mb-2"></div>
+                            <div class="flex justify-between text-xs font-bold text-slate-500 uppercase">
+                                <span>AC-2.5 (Soft)</span>
+                                <span>AC-40 (Hard)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Superpave -->
+                <div class="mt-8 bg-slate-900 rounded-2xl p-8 text-white relative overflow-hidden shadow-2xl">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-yellow-500 rounded-full opacity-10 blur-3xl -mr-16 -mt-16"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div>
+                            <span class="text-yellow-400 font-bold tracking-widest text-sm uppercase mb-2 block">Modern Standard (SHRP)</span>
+                            <h3 class="text-3xl font-bold mb-4">Superpave Performance Grading (PG)</h3>
+                            <p class="text-slate-400 max-w-lg">Graded based on actual climate conditions to prevent specific distress types like rutting and cracking.</p>
+                        </div>
+                        
+                        <div class="bg-white/10 backdrop-blur-md border border-white/10 p-6 rounded-xl flex items-center gap-6">
+                            <div class="text-center">
+                                <span class="block text-5xl font-black text-yellow-400">PG</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="text-center">
+                                    <span class="block text-4xl font-bold">64</span>
+                                    <span class="text-[10px] text-slate-400 uppercase tracking-wider">High Temp (°C)</span>
+                                </div>
+                                <div class="text-center">
+                                    <span class="block text-4xl font-bold">-22</span>
+                                    <span class="text-[10px] text-slate-400 uppercase tracking-wider">Low Temp (°C)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+        <!-- Properties Section -->
+        <section id="properties" class="hidden fade-in">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-8">Properties & Testing</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover-card group">
+                        <div class="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-red-500 transition-colors">
+                            <svg class="w-6 h-6 text-red-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Flash Point</h3>
+                        <p class="text-sm text-slate-500">Safety test. Lowest temp where vapors ignite. Uses Cleveland Open Cup.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover-card group">
+                        <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-500 transition-colors">
+                            <svg class="w-6 h-6 text-blue-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Ductility</h3>
+                        <p class="text-sm text-slate-500">Durability. Ability to stretch without breaking. Pulled at 5cm/min at 25°C.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover-card group">
+                        <div class="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-500 transition-colors">
+                            <svg class="w-6 h-6 text-green-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Solubility</h3>
+                        <p class="text-sm text-slate-500">Purity. Dissolved in Trichloroethylene. Asphalt >99% soluble.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover-card group">
+                        <div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-orange-500 transition-colors">
+                            <svg class="w-6 h-6 text-orange-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Thin Film Oven</h3>
+                        <p class="text-sm text-slate-500">Aging simulation. Mimics hardening during mixing and laydown.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mix Design Section (Text) -->
+        <section id="mixdesign" class="hidden fade-in">
+             <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-8">Volumetric Mix Design</h2>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 mb-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center">
+                        <span class="w-8 h-8 rounded bg-slate-900 text-white flex items-center justify-center mr-3 text-sm">V</span>
+                        Volumetric Terminology
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-blue-50 rounded-xl p-5 border border-blue-100">
+                            <div class="text-4xl font-black text-blue-200 mb-2">VTM</div>
+                            <h4 class="font-bold text-blue-900 mb-1">Voids in Total Mix</h4>
+                            <p class="text-sm text-blue-700 leading-snug">Air pockets between coated aggregate. <br><strong>Crucial:</strong> Too low = Rutting. Too high = Cracking.</p>
+                        </div>
+                        <div class="bg-stone-100 rounded-xl p-5 border border-stone-200">
+                            <div class="text-4xl font-black text-stone-300 mb-2">VMA</div>
+                            <h4 class="font-bold text-stone-800 mb-1">Voids in Mineral Agg</h4>
+                            <p class="text-sm text-stone-600 leading-snug">Intergranular void space. Includes air voids + effective binder.</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                            <div class="text-4xl font-black text-slate-200 mb-2">VFA</div>
+                            <h4 class="font-bold text-slate-800 mb-1">Voids Filled w/ Asphalt</h4>
+                            <p class="text-sm text-slate-600 leading-snug">% of VMA that is filled with asphalt cement.</p>
+                        </div>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section id="calculator" class="hidden fade-in h-full">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 h-full">
+                
+                <!-- Input Panel -->
+                <div class="lg:col-span-5 flex flex-col">
+                    <header class="mb-6">
+                         <div class="flex items-center gap-3 mb-2">
+                             <div class="p-2 bg-blue-600 rounded-lg text-white">
+                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                             </div>
+                             <h2 class="text-2xl font-bold text-slate-900">Lab Calculator</h2>
+                         </div>
+                         <p class="text-slate-500 text-sm">Compute volumetrics based on Module 7 (Page 18) data.</p>
+                    </header>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex-1 flex flex-col justify-center">
+                        <!-- Inputs -->
+                        <div class="space-y-5">
+                            <div>
+                                <label class="flex justify-between text-xs font-bold text-slate-500 uppercase mb-1">
+                                    <span>Mix Density ($G_{mb}$)</span>
+                                    <span class="text-slate-400">Mg/m³</span>
+                                </label>
+                                <input type="number" id="calc-density" value="2.441" step="0.001" class="input-tech w-full bg-slate-50 border border-slate-200 rounded-lg p-3 text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+
+                            <div>
+                                <label class="flex justify-between text-xs font-bold text-slate-500 uppercase mb-1">
+                                    <span>Binder Content ($P_b$)</span>
+                                    <span class="text-slate-400">%</span>
+                                </label>
+                                <input type="number" id="calc-pb" value="5.0" step="0.1" class="input-tech w-full bg-slate-50 border border-slate-200 rounded-lg p-3 text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Binder SG ($G_b$)</label>
+                                    <input type="number" id="calc-gb" value="1.023" step="0.001" class="input-tech w-full bg-slate-50 border border-slate-200 rounded-lg p-3 text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Agg SG ($G_{sb}$)</label>
+                                    <input type="number" id="calc-gsb" value="2.755" step="0.001" class="input-tech w-full bg-slate-50 border border-slate-200 rounded-lg p-3 text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                            </div>
+
+                            <button onclick="calculate()" class="w-full bg-slate-900 text-white font-bold py-4 rounded-xl hover:bg-slate-800 transition shadow-lg shadow-slate-900/20 active:scale-95 transform duration-150 flex items-center justify-center gap-2">
+                                <span>Calculate Parameters</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualization Panel -->
+                <div class="lg:col-span-7 flex flex-col gap-6">
+                    
+                    <!-- Results Cards -->
+                    <div id="results-panel" class="grid grid-cols-3 gap-4 hidden">
+                         <div class="bg-red-500 text-white p-4 rounded-xl shadow-lg shadow-red-500/20 text-center relative overflow-hidden group">
+                             <div class="absolute top-0 right-0 w-16 h-16 bg-white opacity-10 rounded-full -mr-8 -mt-8"></div>
+                             <div class="text-xs font-bold uppercase opacity-80 mb-1">VTM (Air)</div>
+                             <div class="text-3xl font-black tracking-tight" id="final-vtm">-%</div>
+                         </div>
+                         <div class="bg-stone-600 text-white p-4 rounded-xl shadow-lg shadow-stone-600/20 text-center relative overflow-hidden group">
+                             <div class="absolute top-0 right-0 w-16 h-16 bg-white opacity-10 rounded-full -mr-8 -mt-8"></div>
+                             <div class="text-xs font-bold uppercase opacity-80 mb-1">VMA</div>
+                             <div class="text-3xl font-black tracking-tight" id="final-vma">-%</div>
+                         </div>
+                         <div class="bg-slate-800 text-white p-4 rounded-xl shadow-lg shadow-slate-800/20 text-center relative overflow-hidden group">
+                             <div class="absolute top-0 right-0 w-16 h-16 bg-white opacity-10 rounded-full -mr-8 -mt-8"></div>
+                             <div class="text-xs font-bold uppercase opacity-80 mb-1">VFA</div>
+                             <div class="text-3xl font-black tracking-tight" id="final-vfa">-%</div>
+                         </div>
+                    </div>
+
+                    <!-- Diagram -->
+                    <div class="flex-1 bg-white rounded-2xl shadow-sm border border-slate-200 p-8 flex flex-col relative overflow-hidden">
+                        <h3 class="font-bold text-slate-700 mb-6 text-center text-sm uppercase tracking-widest">Phase Diagram (1 m³)</h3>
+                        
+                        <div class="flex-1 w-full max-w-sm mx-auto flex flex-col-reverse border-2 border-slate-900 rounded-lg overflow-hidden relative shadow-2xl" style="height: 400px;">
+                            <!-- Air -->
+                            <div id="vis-air" class="bg-blue-50 w-full flex items-center justify-center text-xs font-bold text-blue-400 border-b border-dashed border-blue-200 transition-all duration-700 relative group">
+                                <span class="bg-white/80 px-2 py-1 rounded shadow-sm backdrop-blur-sm z-10 pointer-events-none">Air</span>
+                            </div>
+                            <!-- Asphalt -->
+                            <div id="vis-binder" class="bg-slate-900 w-full flex items-center justify-center text-xs font-bold text-white border-b border-slate-800 transition-all duration-700 relative pattern-asphalt z-10">
+                                <span class="bg-black/50 px-2 py-1 rounded backdrop-blur-sm">Asphalt</span>
+                            </div>
+                            <!-- Aggregate -->
+                            <div id="vis-agg" class="bg-stone-200 w-full flex items-center justify-center text-xs font-bold text-stone-600 transition-all duration-700 pattern-agg">
+                                <span class="bg-white/80 px-2 py-1 rounded shadow-sm backdrop-blur-sm">Aggregate</span>
+                            </div>
+                        </div>
+
+                        <!-- Legend/Data -->
+                         <div class="mt-6 flex justify-center gap-6 text-xs font-mono text-slate-500">
+                             <div class="flex items-center gap-2">
+                                 <div class="w-3 h-3 bg-blue-50 border border-blue-200 rounded-full"></div>
+                                 <span id="res-vv">Vol Air: -</span>
+                             </div>
+                             <div class="flex items-center gap-2">
+                                 <div class="w-3 h-3 bg-slate-900 rounded-full"></div>
+                                 <span id="res-vb">Vol Binder: -</span>
+                             </div>
+                             <div class="flex items-center gap-2">
+                                 <div class="w-3 h-3 bg-stone-300 rounded-full"></div>
+                                 <span id="res-vs">Vol Agg: -</span>
+                             </div>
+                         </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="hidden fade-in">
+            <div class="max-w-3xl mx-auto">
+                <header class="text-center mb-10">
+                    <h2 class="text-3xl font-extrabold text-slate-900">Knowledge Check</h2>
+                    <p class="text-slate-500 mt-2">Test your understanding of Module 7</p>
+                </header>
+                
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Questions generated by JS -->
+                </div>
+                
+                <div id="quiz-result" class="hidden mt-8 p-8 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl text-center text-white shadow-xl shadow-green-500/20 transform transition-all duration-500 scale-95 opacity-0">
+                    <div class="text-6xl mb-2">🎉</div>
+                    <h3 class="text-3xl font-bold mb-2">Quiz Complete!</h3>
+                    <p class="text-xl text-green-100 mb-6">You scored <span id="score" class="font-black text-white bg-white/20 px-3 py-1 rounded-lg">0</span> out of 5</p>
+                    <button onclick="renderQuiz()" class="px-8 py-3 bg-white text-green-600 font-bold rounded-xl hover:bg-green-50 shadow-lg transition-colors">Retry Quiz</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Navigation Logic
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+            // Show target
+            const target = document.getElementById(sectionId);
+            target.classList.remove('hidden');
+            
+            // Update sidebar
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeBtn = document.getElementById(`nav-${sectionId}`);
+            if(activeBtn) {
+                activeBtn.classList.add('active');
+            }
+        }
+
+        // Tabs Logic
+        function toggleTypeTab(type) {
+            document.querySelectorAll('.type-tab').forEach(t => {
+                t.classList.remove('active', 'bg-slate-900', 'text-white', 'shadow-md');
+                t.classList.add('text-slate-500');
+            });
+            event.target.classList.add('active', 'bg-slate-900', 'text-white', 'shadow-md');
+            event.target.classList.remove('text-slate-500');
+
+            document.querySelectorAll('.type-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById(`content-${type}`).classList.remove('hidden');
+        }
+
+        // Calculator Logic
+        function calculate() {
+            const density = parseFloat(document.getElementById('calc-density').value);
+            const pb = parseFloat(document.getElementById('calc-pb').value); // Percent
+            const gb = parseFloat(document.getElementById('calc-gb').value);
+            const gsb = parseFloat(document.getElementById('calc-gsb').value);
+
+            if(!density || !pb || !gb || !gsb) return;
+
+            // Basis: 1 m3
+            const massTotal = density * 1; // Mg
+            const massBinder = massTotal * (pb / 100);
+            const massAgg = massTotal * (1 - (pb / 100));
+
+            const volBinder = massBinder / gb; // m3
+            const volAgg = massAgg / gsb; // m3
+            const volAir = 1 - volBinder - volAgg; // m3
+
+            const vtm = (volAir / 1) * 100;
+            const vma = 100 - ((volAgg/1)*100); // Or vtm + (volBinder/1)*100
+            const vfa = ((volBinder*100) / vma) * 100;
+
+            // Update UI
+            document.getElementById('results-panel').classList.remove('hidden');
+            document.getElementById('results-panel').classList.add('grid');
+            
+            document.getElementById('res-vb').innerText = "Vol Binder: " + volBinder.toFixed(3) + " m³";
+            document.getElementById('res-vs').innerText = "Vol Agg: " + volAgg.toFixed(3) + " m³";
+            document.getElementById('res-vv').innerText = "Vol Air: " + volAir.toFixed(3) + " m³";
+
+            document.getElementById('final-vtm').innerText = vtm.toFixed(1) + "%";
+            document.getElementById('final-vma').innerText = vma.toFixed(1) + "%";
+            document.getElementById('final-vfa').innerText = vfa.toFixed(1) + "%";
+
+            // Update Visualizer
+            const hAir = Math.max(0, volAir * 100);
+            const hBind = Math.max(0, volBinder * 100);
+            const hAgg = Math.max(0, volAgg * 100);
+
+            document.getElementById('vis-air').style.height = `${hAir}%`;
+            document.getElementById('vis-binder').style.height = `${hBind}%`;
+            document.getElementById('vis-agg').style.height = `${hAgg}%`;
+        }
+
+        // Quiz Logic
+        const questions = [
+            {
+                q: "What solvent is used to create Rapid Curing (RC) cutback asphalt?",
+                opts: ["Diesel Oil", "Kerosene", "Gasoline/Naphtha", "Water"],
+                a: 2
+            },
+            {
+                q: "Which grading system is based on the average 7-day maximum pavement temperature?",
+                opts: ["Penetration Grading", "Viscosity Grading", "Superpave (PG)", "Ductility Grading"],
+                a: 2
+            },
+            {
+                q: "What does VMA stand for in volumetric analysis?",
+                opts: ["Voids in Mineral Aggregate", "Volume of Mix Asphalt", "Viscosity Modulus Average", "Vertical Mix Alignment"],
+                a: 0
+            },
+            {
+                q: "Which type of asphalt emulsion breaks usually upon contact with aggregate?",
+                opts: ["Slow Setting (SS)", "Rapid Setting (RS)", "Medium Setting (MS)", "Hard Setting (HS)"],
+                a: 1
+            },
+            {
+                q: "If VTM (Air Voids) is too low (e.g., < 2%), what pavement distress is likely?",
+                opts: ["Fatigue Cracking", "Rutting / Bleeding", "Raveling", "Potholes"],
+                a: 1
+            }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            const resDiv = document.getElementById('quiz-result');
+            resDiv.classList.add('hidden');
+            resDiv.classList.remove('scale-100', 'opacity-100');
+            resDiv.classList.add('scale-95', 'opacity-0');
+
+            questions.forEach((item, idx) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = "bg-white p-8 rounded-2xl shadow-sm border border-slate-200 transition-all hover:shadow-md";
+                
+                let optsHtml = '';
+                item.opts.forEach((opt, oIdx) => {
+                    optsHtml += `
+                        <label class="flex items-center space-x-4 p-4 rounded-xl hover:bg-slate-50 cursor-pointer border-2 border-transparent hover:border-slate-100 transition-all group">
+                            <div class="relative">
+                                <input type="radio" name="q${idx}" value="${oIdx}" class="peer sr-only">
+                                <div class="w-6 h-6 border-2 border-slate-300 rounded-full peer-checked:border-blue-500 peer-checked:bg-blue-500 transition-all"></div>
+                            </div>
+                            <span class="text-slate-700 font-medium group-hover:text-slate-900">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                qDiv.innerHTML = `
+                    <div class="flex items-start gap-4 mb-4">
+                        <span class="bg-slate-100 text-slate-500 text-sm font-bold px-3 py-1 rounded-lg">Q${idx + 1}</span>
+                        <p class="font-bold text-lg text-slate-800 leading-snug pt-1">${item.q}</p>
+                    </div>
+                    <div class="space-y-2 pl-2">${optsHtml}</div>
+                `;
+                container.appendChild(qDiv);
+            });
+
+            const btn = document.createElement('button');
+            btn.innerText = "Submit Answers";
+            btn.className = "w-full bg-slate-900 text-white font-bold py-4 rounded-xl hover:bg-slate-800 transition-all shadow-lg shadow-slate-900/20 mt-8 active:scale-95";
+            btn.onclick = gradeQuiz;
+            container.appendChild(btn);
+        }
+
+        function gradeQuiz() {
+            let score = 0;
+            questions.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                const qDiv = document.querySelector(`input[name="q${idx}"]`).closest('.bg-white');
+                
+                // Clear previous highlights
+                qDiv.querySelectorAll('label').forEach(l => {
+                    l.classList.remove('bg-green-50', 'bg-red-50', 'border-green-500', 'border-red-500', 'opacity-50');
+                });
+
+                if (selected) {
+                    const val = parseInt(selected.value);
+                    if (val === item.a) {
+                        score++;
+                        selected.parentElement.parentElement.classList.add('bg-green-50', 'border-green-500');
+                        selected.parentElement.parentElement.querySelector('span').classList.add('text-green-700');
+                    } else {
+                        selected.parentElement.parentElement.classList.add('bg-red-50', 'border-red-500');
+                        selected.parentElement.parentElement.querySelector('span').classList.add('text-red-700');
+                        // Highlight correct
+                        const correctLabel = qDiv.querySelectorAll('label')[item.a];
+                        correctLabel.classList.add('bg-green-50', 'border-green-500');
+                    }
+                } else {
+                     // Highlight correct if skipped
+                     const correctLabel = qDiv.querySelectorAll('label')[item.a];
+                     correctLabel.classList.add('bg-green-50', 'border-green-500');
+                }
+            });
+
+            document.getElementById('score').innerText = score;
+            const resDiv = document.getElementById('quiz-result');
+            resDiv.classList.remove('hidden');
+            // Small delay for animation
+            setTimeout(() => {
+                resDiv.classList.remove('scale-95', 'opacity-0');
+                resDiv.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        // Initialize
+        calculate(); // Run calc once with defaults
+        renderQuiz();
+    </script>
+</body>
+</html>
